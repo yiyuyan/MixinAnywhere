@@ -1,7 +1,7 @@
 package cn.ksmcbrigade.ma.extensions;
 
-import cn.ksmcbrigade.ma.events.ExtensionApplyEvent;
-import cn.ksmcbrigade.ma.events.ExtensionExportEvent;
+import cn.ksmcbrigade.ma.events.extensions.ExtensionApplyEvent;
+import cn.ksmcbrigade.ma.events.extensions.ExtensionExportEvent;
 import com.google.common.eventbus.EventBus;
 import org.objectweb.asm.tree.ClassNode;
 import org.slf4j.Logger;

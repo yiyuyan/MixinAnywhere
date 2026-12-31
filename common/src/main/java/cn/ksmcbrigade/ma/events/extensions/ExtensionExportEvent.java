@@ -1,4 +1,4 @@
-package cn.ksmcbrigade.ma.events;
+package cn.ksmcbrigade.ma.events.extensions;
 
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.MixinEnvironment;

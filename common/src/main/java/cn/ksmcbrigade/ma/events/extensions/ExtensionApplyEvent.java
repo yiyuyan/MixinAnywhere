@@ -1,4 +1,4 @@
-package cn.ksmcbrigade.ma.events;
+package cn.ksmcbrigade.ma.events.extensions;
 
 import cn.ksmcbrigade.ma.utils.ReflectionUtils;
 import org.jetbrains.annotations.ApiStatus;

@@ -1,7 +1,9 @@
 package cn.ksmcbrigade.ma.mixin;
 
-import cn.ksmcbrigade.ma.events.test.EventTest;
+import cn.ksmcbrigade.ma.events.test.ExtensionsEventTest;
+import cn.ksmcbrigade.ma.events.test.GeneratorEventTest;
 import cn.ksmcbrigade.ma.extensions.MAExtension;
+import cn.ksmcbrigade.ma.extensions.MAGenerator;
 import cn.ksmcbrigade.ma.platform.Services;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,9 +25,14 @@ public class MAPlugin implements IMixinConfigPlugin {
         Object transformerObj = MixinEnvironment.getDefaultEnvironment().getActiveTransformer();
         if(transformerObj instanceof IMixinTransformer transformer){
             if(transformer.getExtensions() instanceof Extensions extensions){
-                if(Services.PLATFORM.isDevelopmentEnvironment()) MAExtension.EVENT_BUS.register(new EventTest());
+                if(Services.PLATFORM.isDevelopmentEnvironment()){
+                    MAExtension.EVENT_BUS.register(new ExtensionsEventTest());
+                    MAGenerator.EVENT_BUS.register(new GeneratorEventTest());
+                }
+
                 extensions.add(new MAExtension());
-                LOGGER.info("MAExtension loaded!");
+                extensions.add(new MAGenerator());
+                LOGGER.info("MAExtensions loaded!");
             }
             else{
                 throw new RuntimeException("The IExtensionRegistry cannot cast to the Extensions.");

@@ -1,6 +1,6 @@
 package cn.ksmcbrigade.ma.events.test;
 
-import cn.ksmcbrigade.ma.events.ExtensionApplyEvent;
+import cn.ksmcbrigade.ma.events.extensions.ExtensionApplyEvent;
 import com.google.common.eventbus.Subscribe;
 import org.apache.commons.io.output.WriterOutputStream;
 import org.slf4j.Logger;
@@ -9,9 +9,9 @@ import org.slf4j.LoggerFactory;
 import java.io.StringWriter;
 import java.util.Arrays;
 
-public class EventTest {
+public class ExtensionsEventTest {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(EventTest.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(ExtensionsEventTest.class);
 
     @SuppressWarnings("deprecation")
     @Subscribe
