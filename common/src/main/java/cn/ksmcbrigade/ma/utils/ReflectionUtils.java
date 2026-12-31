@@ -6,7 +6,9 @@ import org.slf4j.LoggerFactory;
 import java.lang.reflect.Field;
 
 @SuppressWarnings({"unused", "unchecked"})
-public class ReflectionUtils {
+public final class ReflectionUtils {
+
+    private ReflectionUtils() {}
 
     public static final Logger LOGGER = LoggerFactory.getLogger(ReflectionUtils.class);
 
