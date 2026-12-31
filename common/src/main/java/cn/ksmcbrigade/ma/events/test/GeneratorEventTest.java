@@ -10,6 +10,11 @@ import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 
+/* In most cases,only available in Fabric
+*  For (Neo)Forge, please use the CoreMod/SPI such as
+*  ITransformationService(maybe outdated)
+*  , ClassProcessor
+*/
 public class GeneratorEventTest {
 
     private static final String TEST_CLASS = "cn.ksmcbrigade.ma.generated.GeneratorEventTestGenerated";
