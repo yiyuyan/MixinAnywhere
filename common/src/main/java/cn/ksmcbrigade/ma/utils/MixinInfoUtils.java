@@ -12,7 +12,7 @@ import org.spongepowered.asm.service.MixinService;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 
-@SuppressWarnings({"unused", "JavaReflectionMemberAccess"})
+@SuppressWarnings({"unused"})
 public final class MixinInfoUtils {
 
     public static Constructor<?> mixinInfoC;
