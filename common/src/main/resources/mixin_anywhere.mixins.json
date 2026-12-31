@@ -9,7 +9,8 @@
     "ShouldDisabledBootMixin"
   ],
   "client": [
-    "MinecraftMixin"
+    "MinecraftMixin",
+    "VirtualScreenAccessTestMixin"
   ],
   "server": [],
   "injectors": {

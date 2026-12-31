@@ -30,9 +30,10 @@ public class EventTest {
                 event.hasMixinTargetInHierarchy(),
                 Arrays.toString(event.getAppliedMixins().toArray()),
                 Arrays.toString(event.getMixins().toArray()));
-        LOGGER.info("RemovedDisabled: {},ForcedExported: {},isMixin: {}, hasMixins: {}, isApplied: {},isExported: {},isExportForced: {}, hasMixinTargetInHierarchy: {}, AppliedMixins: {} AllMixinsAvailable: {}",
+        LOGGER.info("RemovedDisabled: {},ForcedExported: {},MadePublic: {},isMixin: {}, hasMixins: {}, isApplied: {},isExported: {},isExportForced: {}, hasMixinTargetInHierarchy: {}, AppliedMixins: {} AllMixinsAvailable: {}",
                 event.phase() == ExtensionApplyEvent.Phase.PRE_APPLY && event.removeMixinBinName("ShouldDisabledBootMixin"),
-                event.phase() == ExtensionApplyEvent.Phase.POST_APPLY && event.getClassSimpleName().equals("Minecraft") && event.setForceExport(true),
+                event.phase() == ExtensionApplyEvent.Phase.POST_APPLY && (event.getClassSimpleName().equals("Minecraft") || event.getClassSimpleName().equals("VirtualScreen")) && event.setForceExport(true),
+                event.phase() == ExtensionApplyEvent.Phase.PRE_APPLY && event.getClassSimpleName().equals("VirtualScreen") && event.makeAllPublicNonFinal(),
                 event.isMixin(),
                 event.hasMixins(),
                 event.isApplied(),

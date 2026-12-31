@@ -1,6 +1,10 @@
 package cn.ksmcbrigade.ma.events;
 
 import cn.ksmcbrigade.ma.utils.ReflectionUtils;
+import org.jetbrains.annotations.ApiStatus;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FieldNode;
 import org.objectweb.asm.tree.MethodNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import org.spongepowered.asm.mixin.struct.SourceMap;
@@ -9,6 +13,7 @@ import org.spongepowered.asm.mixin.transformer.ext.ITargetClassContext;
 import org.spongepowered.asm.util.Bytecode;
 
 import java.io.OutputStream;
+import java.lang.reflect.Modifier;
 import java.util.List;
 import java.util.Set;
 import java.util.SortedSet;
@@ -106,6 +111,42 @@ public record ExtensionApplyEvent(Phase phase,ITargetClassContext context) {
 
     public void printMethodsOnly(){ //default System.err
         printMethodsOnly(System.err);
+    }
+
+    private static final int ACCESS_MASK =
+            Modifier.PRIVATE | Modifier.PROTECTED | Modifier.FINAL;
+
+    @ApiStatus.Internal
+    @ApiStatus.Experimental
+    public boolean makeAllPublicNonFinal() {
+        ClassNode cn = context.getClassNode();
+
+        cn.access &= ~ACCESS_MASK;
+        cn.access |= Modifier.PUBLIC;
+
+        boolean isInterface = (cn.access & Opcodes.ACC_INTERFACE) != 0;
+
+        for (MethodNode m : cn.methods) {
+            if ("<clinit>".equals(m.name)) continue;
+            if ("<init>".equals(m.name)) {
+                m.access &= ~(Modifier.PRIVATE | Modifier.PROTECTED);
+                m.access |= Modifier.PUBLIC;
+                continue;
+            }
+            if ((m.access & (Opcodes.ACC_SYNTHETIC | Opcodes.ACC_BRIDGE)) != 0) continue;
+
+            m.access &= ~ACCESS_MASK;
+            m.access |= Modifier.PUBLIC;
+        }
+
+        if (!isInterface) {
+            for (FieldNode f : cn.fields) {
+                if ((f.access & Opcodes.ACC_SYNTHETIC) != 0) continue;
+                f.access &= ~ACCESS_MASK;
+                f.access |= Modifier.PUBLIC;
+            }
+        }
+        return true;
     }
 
     public enum Phase{

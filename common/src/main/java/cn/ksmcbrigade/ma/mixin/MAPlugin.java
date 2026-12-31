@@ -28,7 +28,7 @@ public class MAPlugin implements IMixinConfigPlugin {
                 LOGGER.info("MAExtension loaded!");
             }
             else{
-                throw new RuntimeException("Extensions must implement IMixinTransformer.");
+                throw new RuntimeException("The IExtensionRegistry cannot cast to the Extensions.");
             }
         }
         else{

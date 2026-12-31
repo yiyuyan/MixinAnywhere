@@ -56,4 +56,8 @@ public final class MixinInfoUtils {
     public static IMixinInfo createMixinInfo(IMixinConfig mixinConfig,String mixinClassSimpleName,boolean ignoredPlugin) throws InvocationTargetException, InstantiationException, IllegalAccessException {
         return (IMixinInfo) mixinInfoC.newInstance(getMixinService(),mixinConfig,mixinClassSimpleName,getPluginHandle(mixinConfig),ignoredPlugin,getExtensions());
     }
+
+    public static void selectMixinConfig(IMixinConfig config){
+
+    }
 }
