@@ -3,72 +3,54 @@ package cn.ksmcbrigade.ma.events.test;
 import cn.ksmcbrigade.ma.events.generators.ClassGenerateEvent;
 import cn.ksmcbrigade.ma.extensions.MAGenerator;
 import com.google.common.eventbus.Subscribe;
+import org.jetbrains.annotations.NotNull;
 import org.objectweb.asm.Opcodes;
-import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
-import org.objectweb.asm.tree.FieldInsnNode;
-import org.objectweb.asm.tree.InsnList;
-import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.InsnNode;
+import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodNode;
-import org.objectweb.asm.tree.VarInsnNode;
-import org.spongepowered.asm.util.Bytecode;
 
 public class GeneratorEventTest {
 
-    private static final String CALLBACK_INFO_INTERNAL =
-            "org/spongepowered/asm/mixin/injection/callback/CallbackInfo";
+    private static final String TEST_CLASS = "cn.ksmcbrigade.ma.generated.GeneratorEventTestGenerated";
+
+    private static boolean triggered = false;
 
     @Subscribe
     public void onGenerate(ClassGenerateEvent event) {
-        if(!event.getName().endsWith("CallbackInfo")) return;
+        if (TEST_CLASS.equals(event.getName())) {
+            ClassNode cn = event.getClassNode();
+            cn.access = Opcodes.ACC_PUBLIC;
 
-        ClassNode cn = event.getClassNode();
-        Bytecode.textify(cn,System.err);
+            MethodNode testM = new MethodNode(Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC,
+                    "testCG", "()Ljava/lang/String;", null, null);
+            testM.instructions.add(new LdcInsnNode("Hello ClassGenerator!"));
+            testM.instructions.add(new InsnNode(Opcodes.ARETURN));
+            cn.methods.add(testM);
 
-        MAGenerator.LOGGER.info("methods={}", cn.methods.stream()
-                .map(m -> m.name + m.desc).toList());
-
-        boolean modified = false;
-        boolean foundMethod = false;
-
-        // 2. 找 cancel()V
-        for (MethodNode m : cn.methods) {
-            if (!"cancel".equals(m.name) || !"()V".equals(m.desc)) {
-                continue;
-            }
-            foundMethod = true;
-
-            for (AbstractInsnNode insn : m.instructions.toArray()) {
-                if (insn.getOpcode() != Opcodes.RETURN) {
-                    continue;
-                }
-
-                InsnList print = new InsnList();
-                print.add(new FieldInsnNode(Opcodes.GETSTATIC,
-                        "java/lang/System", "out", "Ljava/io/PrintStream;"));
-                print.add(new VarInsnNode(Opcodes.ALOAD, 0));
-                print.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL,
-                        CALLBACK_INFO_INTERNAL,
-                        "toString", "()Ljava/lang/String;", false));
-                print.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL,
-                        "java/io/PrintStream", "println", "(Ljava/lang/String;)V", false));
-
-                m.instructions.insertBefore(insn, print);
-                modified = true;
-            }
-        }
-
-        if (!foundMethod) {
-            MAGenerator.LOGGER.warn(
-                    "CallbackInfo matched but cancel()V not found. methods={}",
-                    cn.methods.stream().map(m -> m.name + m.desc).toList());
-        } else if (!modified) {
-            MAGenerator.LOGGER.warn("cancel()V found but no RETURN instruction?");
-        }
-
-        MAGenerator.LOGGER.info("--- generated {} ---", event.getName());
-        if (modified) {
             event.setGenerated();
+            MAGenerator.LOGGER.info("--- generated {} methods {} ---", event.getName(), cn.methods.size());
+            return;
         }
+
+        if (!triggered && event.getName().endsWith(".CallbackInfo")) {
+            triggered = true;
+            Thread thread = getThread();
+            thread.start();
+        }
+    }
+
+    private static @NotNull Thread getThread() {
+        Thread thread = new Thread(() -> { //must in thread
+            try {
+                Class<?> generated = Class.forName(TEST_CLASS, true, GeneratorEventTest.class.getClassLoader());
+                Object result = generated.getMethod("testCG").invoke(null);
+                MAGenerator.LOGGER.info("Generator test: loaded {}, testCG ret: {}", generated.getName(), result);
+            } catch (Throwable t) {
+                MAGenerator.LOGGER.error("Failed in invoke the generated method.", t);
+            }
+        }, "MAGenerator-Test");
+        thread.setDaemon(true);
+        return thread;
     }
 }

@@ -22,12 +22,6 @@ public class MAGenerator implements IClassGenerator {
         return MAGenerator.class.getSimpleName();
     }
 
-    /* This allows you to modify only a small number of early/internal classes, or even make no changes at all, for example:
-        MixinService (mixin)
-        , ClassWriter (asm)
-        , EnvType (fabric)
-        , AudioFormat (jrt)
-    */
     @Override
     public boolean generate(String name, ClassNode classNode) {
         ClassGenerateEvent event = new ClassGenerateEvent(name, classNode);
