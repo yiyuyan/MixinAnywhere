@@ -1,0 +1,68 @@
+package cn.ksmcbrigade.ma.mixin;
+
+import cn.ksmcbrigade.ma.events.test.EventTest;
+import cn.ksmcbrigade.ma.extensions.MAExtension;
+import cn.ksmcbrigade.ma.platform.Services;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.spongepowered.asm.mixin.MixinEnvironment;
+import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
+import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
+import org.spongepowered.asm.mixin.transformer.IMixinTransformer;
+import org.spongepowered.asm.mixin.transformer.ext.Extensions;
+
+import java.util.List;
+import java.util.Set;
+
+public class MAPlugin implements IMixinConfigPlugin {
+
+    private final Logger LOGGER = LoggerFactory.getLogger(MAPlugin.class);
+
+    @Override
+    public void onLoad(String mixinPackage) {
+        Object transformerObj = MixinEnvironment.getDefaultEnvironment().getActiveTransformer();
+        if(transformerObj instanceof IMixinTransformer transformer){
+            if(transformer.getExtensions() instanceof Extensions extensions){
+                if(Services.PLATFORM.isDevelopmentEnvironment()) MAExtension.EVENT_BUS.register(new EventTest());
+                extensions.add(new MAExtension());
+                LOGGER.info("MAExtension loaded!");
+            }
+            else{
+                throw new RuntimeException("Extensions must implement IMixinTransformer.");
+            }
+        }
+        else{
+            throw new RuntimeException("Mixin transformer is not an instance of IMixinTransformer.");
+        }
+    }
+
+    @Override
+    public String getRefMapperConfig() {
+        return "";
+    }
+
+    @Override
+    public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        return true;
+    }
+
+    @Override
+    public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {
+
+    }
+
+    @Override
+    public List<String> getMixins() {
+        return List.of();
+    }
+
+    @Override
+    public void preApply(String targetClassName, org.objectweb.asm.tree.ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+
+    }
+
+    @Override
+    public void postApply(String targetClassName, org.objectweb.asm.tree.ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+
+    }
+}
