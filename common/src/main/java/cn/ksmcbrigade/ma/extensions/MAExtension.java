@@ -10,10 +10,19 @@ import org.spongepowered.asm.mixin.MixinEnvironment;
 import org.spongepowered.asm.mixin.transformer.ext.IExtension;
 import org.spongepowered.asm.mixin.transformer.ext.ITargetClassContext;
 
+/**
+ * The type MA extension.
+ */
 public class MAExtension implements IExtension {
 
+    /**
+     * The constant LOGGER.
+     */
     public static final Logger LOGGER = LoggerFactory.getLogger(MAExtension.class);
 
+    /**
+     * The constant EVENT_BUS.
+     */
     public static EventBus EVENT_BUS = new EventBus((exception, context) -> LOGGER.error("Failed in the MAExtension at subscriber: {} method: {} during invoking the event: {}."
             ,context.getSubscriber()
             ,context.getSubscriberMethod()

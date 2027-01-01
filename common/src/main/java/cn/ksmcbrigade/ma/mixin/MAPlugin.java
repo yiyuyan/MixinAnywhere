@@ -1,5 +1,6 @@
 package cn.ksmcbrigade.ma.mixin;
 
+import cn.ksmcbrigade.ma.events.test.CleanSelfMixins;
 import cn.ksmcbrigade.ma.events.test.ExtensionsEventTest;
 import cn.ksmcbrigade.ma.events.test.GeneratorEventTest;
 import cn.ksmcbrigade.ma.extensions.MAExtension;
@@ -16,6 +17,9 @@ import org.spongepowered.asm.mixin.transformer.ext.Extensions;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * The type MA plugin.
+ */
 public class MAPlugin implements IMixinConfigPlugin {
 
     private final Logger LOGGER = LoggerFactory.getLogger(MAPlugin.class);
@@ -29,9 +33,13 @@ public class MAPlugin implements IMixinConfigPlugin {
                     MAExtension.EVENT_BUS.register(new ExtensionsEventTest());
                     MAGenerator.EVENT_BUS.register(new GeneratorEventTest());
                 }
+                else{
+                    MAExtension.EVENT_BUS.register(new CleanSelfMixins());
+                }
 
                 extensions.add(new MAExtension());
                 extensions.add(new MAGenerator());
+
                 LOGGER.info("MAPlugin Loaded!");
             }
             else{
@@ -50,13 +58,11 @@ public class MAPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        return Services.PLATFORM.isDevelopmentEnvironment();
+        return true;
     }
 
     @Override
-    public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {
-
-    }
+    public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {}
 
     @Override
     public List<String> getMixins() {

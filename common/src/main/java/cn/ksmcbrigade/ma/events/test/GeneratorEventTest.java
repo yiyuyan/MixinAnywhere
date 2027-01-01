@@ -10,17 +10,25 @@ import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 
-/* In most cases,only available in Fabric
-*  For (Neo)Forge, please use the CoreMod/SPI such as
-*  ITransformationService(maybe outdated)
-*  , ClassProcessor
-*/
+/**
+ * Simple Tests for the ClassGenerateEvent
+ *
+ * In most cases,only available in Fabric
+ * For (Neo)Forge, please use the CoreMod/SPI such as
+ * ITransformationService(maybe outdated)
+ * , ClassProcessor
+ */
 public class GeneratorEventTest {
 
     private static final String TEST_CLASS = "cn.ksmcbrigade.ma.generated.GeneratorEventTestGenerated";
 
     private static boolean triggered = false;
 
+    /**
+     * Generated a new class test when loading the CallbackInfo class.
+     *
+     * @param event the event
+     */
     @Subscribe
     public void onGenerate(ClassGenerateEvent event) {
         if (TEST_CLASS.equals(event.getName())) {
@@ -45,8 +53,14 @@ public class GeneratorEventTest {
         }
     }
 
-    private static @NotNull Thread getThread() {
-        Thread thread = new Thread(() -> { //must in thread
+    /**
+     * Gets thread.
+     * Must in thread.
+     *
+     * @return the thread
+     */
+    public static @NotNull Thread getThread() {
+        Thread thread = new Thread(() -> {
             try {
                 Class<?> generated = Class.forName(TEST_CLASS, true, GeneratorEventTest.class.getClassLoader());
                 Object result = generated.getMethod("testCG").invoke(null);

@@ -10,10 +10,23 @@ import org.slf4j.LoggerFactory;
 import java.io.StringWriter;
 import java.util.Arrays;
 
+/**
+ * Simple Tests for the ExtensionApplyEvent
+ */
 public class ExtensionsEventTest {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ExtensionsEventTest.class);
 
+    /**
+     * To log and debug the ExtensionApplyEvent features.
+     *
+     * Runtime remove the mixin: ShouldDisabledBootMixin
+     * Runtime export and print the mixins: MinecraftMixin, VirtualScreenAccessTestMixin
+     * Runtime expand the access of the VirtualScreen.
+     * Runtime set the mixin priority through MixinInfoUtils to 1: MinecraftMixin
+     *
+     * @param event the event
+     */
     @SuppressWarnings("deprecation")
     @Subscribe
     public void onApply(ExtensionApplyEvent event) {

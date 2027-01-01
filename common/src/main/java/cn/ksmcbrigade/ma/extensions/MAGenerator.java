@@ -7,10 +7,21 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.transformer.ext.IClassGenerator;
 
+/**
+ * The type MA generator.
+ * To generate new classes.
+ * Not runnable on NeoForge because of the SyntheticClassRegistry
+ */
 public class MAGenerator implements IClassGenerator {
 
+    /**
+     * The constant LOGGER.
+     */
     public static final Logger LOGGER = LoggerFactory.getLogger(MAGenerator.class);
 
+    /**
+     * The constant EVENT_BUS.
+     */
     public static EventBus EVENT_BUS = new EventBus((exception, context) -> LOGGER.error("Failed in the MAGenerator at subscriber: {} method: {} during invoking the event: {}."
             ,context.getSubscriber()
             ,context.getSubscriberMethod()
