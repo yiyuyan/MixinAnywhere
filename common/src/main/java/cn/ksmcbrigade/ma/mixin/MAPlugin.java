@@ -38,7 +38,7 @@ public class MAPlugin implements IMixinConfigPlugin {
                     MAExtension.EVENT_BUS.register(new ExtensionsEventTest());
                     MAGenerator.EVENT_BUS.register(new GeneratorEventTest());
                 }
-                else if(!Services.PLATFORM.isDevelopmentEnvironment()){
+                else {
                     MAExtension.EVENT_BUS.register(new CleanSelfMixins());
                 }
 
