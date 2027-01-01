@@ -45,10 +45,10 @@ public class ExtensionsEventTest {
                 Arrays.toString(event.getAppliedMixins().toArray()),
                 Arrays.toString(event.getMixins().toArray()));
         LOGGER.info("RemovedDisabled: {},ForcedExported: {},MadePublic: {},SetPriority: {},isMixin: {}, hasMixins: {}, isApplied: {},isExported: {},isExportForced: {}, hasMixinTargetInHierarchy: {}, AppliedMixins: {} AllMixinsAvailable: {}",
-                event.phase() == ExtensionApplyEvent.Phase.PRE_APPLY && event.removeMixinBinName("ShouldDisabledBootMixin"),
+                event.phase() == ExtensionApplyEvent.Phase.PRE_APPLY && event.removeMixinBinName("test.ShouldDisabledBootMixin"),
                 event.phase() == ExtensionApplyEvent.Phase.POST_APPLY && (event.getClassSimpleName().equals("Minecraft") || event.getClassSimpleName().equals("VirtualScreen")) && event.setForceExport(true),
                 event.phase() == ExtensionApplyEvent.Phase.PRE_APPLY && event.getClassSimpleName().equals("VirtualScreen") && event.makeAllPublicNonFinal(),
-                event.getClassSimpleName().equals("Minecraft") && MixinInfoUtils.setPriority(event.getMixinInfoSimpleName("MinecraftMixin"),1)==1,
+                event.getClassSimpleName().equals("Minecraft") && MixinInfoUtils.setPriority(event.getMixinInfoBinName("test.MinecraftMixin"),1)==1,
                 event.isMixin(),
                 event.hasMixins(),
                 event.isApplied(),

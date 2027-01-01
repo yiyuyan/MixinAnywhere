@@ -169,11 +169,11 @@ public record ExtensionApplyEvent(Phase phase,ITargetClassContext context) {
      * The bin name = the simple name
      * Valid only in Phase PRE_APPLY.
      *
-     * @param mixinClassSimpleName the mixin class simple name
+     * @param mixinClassBinName the mixin class bin name
      * @return the boolean
      */
-    public boolean removeMixinBinName(String mixinClassSimpleName){ //only in PRE_APPLY, bin name = simple name
-        return getMixins().removeIf((i)-> i.getName().equals(mixinClassSimpleName));
+    public boolean removeMixinBinName(String mixinClassBinName){ //only in PRE_APPLY
+        return getMixins().removeIf((i)-> i.getName().equals(mixinClassBinName));
     }
 
     /**
@@ -188,43 +188,43 @@ public record ExtensionApplyEvent(Phase phase,ITargetClassContext context) {
     }
 
     /**
-     * Get mixin class full names list by the simple name.
+     * Get mixin class full names list by the bin name.
      *
-     * @param mixinClassSimpleName the mixin class simple name
+     * @param mixinClassBinName the mixin class bin name
      * @return the list
      */
-    public List<String> getMixinClassFullNames(String mixinClassSimpleName){
-        return getMixins().stream().filter(i->i.getName().equals(mixinClassSimpleName)).map(IMixinInfo::getClassName).toList();
+    public List<String> getMixinClassFullNames(String mixinClassBinName){
+        return getMixins().stream().filter(i->i.getName().equals(mixinClassBinName)).map(IMixinInfo::getClassName).toList();
     }
 
     /**
-     * Get one mixin class full name string by the simple name.
+     * Get one mixin class full name string by the bin name.
      *
-     * @param mixinClassSimpleName the mixin class simple name
+     * @param mixinClassBinName the mixin class bin name
      * @return the string
      */
-    public String getMixinClassFullNameAny(String mixinClassSimpleName){
-        return getMixins().stream().filter(i->i.getName().equals(mixinClassSimpleName)).findAny().orElseThrow().getClassName();
+    public String getMixinClassFullNameAny(String mixinClassBinName){
+        return getMixins().stream().filter(i->i.getName().equals(mixinClassBinName)).findAny().orElseThrow().getClassName();
     }
 
     /**
-     * Get mixin infos name list by the simple name.
+     * Get mixin infos name list by the bin name.
      *
-     * @param mixinClassSimpleName the mixin class simple name
+     * @param mixinClassBinName the mixin class bin name
      * @return the list
      */
-    public List<IMixinInfo> getMixinInfosSimpleName(String mixinClassSimpleName){
-        return getMixins().stream().filter(i->i.getName().equals(mixinClassSimpleName)).toList();
+    public List<IMixinInfo> getMixinInfosBinName(String mixinClassBinName){
+        return getMixins().stream().filter(i->i.getName().equals(mixinClassBinName)).toList();
     }
 
     /**
-     * Get one mixin info name mixin info by the simple name.
+     * Get one mixin info name mixin info by the bin name.
      *
-     * @param mixinClassSimpleName the mixin class simple name
+     * @param mixinClassBinName the mixin class simple name
      * @return the mixin info
      */
-    public IMixinInfo getMixinInfoSimpleName(String mixinClassSimpleName){
-        return getMixins().stream().filter(i->i.getName().equals(mixinClassSimpleName)).findAny().orElseThrow();
+    public IMixinInfo getMixinInfoBinName(String mixinClassBinName){
+        return getMixins().stream().filter(i->i.getName().equals(mixinClassBinName)).findAny().orElseThrow();
     }
 
     /**
