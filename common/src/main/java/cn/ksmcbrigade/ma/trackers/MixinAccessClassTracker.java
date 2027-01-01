@@ -10,10 +10,17 @@ import org.spongepowered.asm.service.modlauncher.MixinServiceModLauncher;
 import org.spongepowered.asm.service.modlauncher.ModLauncherClassTracker;
 import org.spongepowered.asm.service.mojang.MixinServiceLaunchWrapper;
 
+/**
+ * mixin access feat
+ * install a new class tracker for the mixin service to register nothing about the invalid classes to avoid the crash.
+ */
 public class MixinAccessClassTracker extends ModLauncherClassTracker{
 
     private static final Logger LOGGER = LoggerFactory.getLogger(MixinAccessClassTracker.class);
 
+    /**
+     * Install the class tracker except fabric because of the fabric's class tracker won't register any invalid classes.
+     */
     public static void install(){
         IMixinService service = MixinInfoUtils.getMixinService();
         final IClassTracker tracker = service.getClassTracker();

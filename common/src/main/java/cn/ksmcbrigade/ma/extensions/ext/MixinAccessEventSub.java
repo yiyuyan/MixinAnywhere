@@ -22,9 +22,13 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * mixin access feat
+ * it will generate new mixin coprocessor and add it into the mixin processor to avoid crashes about the invalid class when it is loaded first.
+ */
 public class MixinAccessEventSub {
 
-    public static boolean firstLoad = true;
+    private static boolean firstLoad = true;
 
     @Subscribe
     public void onPreApply(ExtensionApplyEvent event) throws Exception {
