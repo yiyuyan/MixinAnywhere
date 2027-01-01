@@ -32,7 +32,7 @@ public class MAPlugin implements IMixinConfigPlugin {
 
                 extensions.add(new MAExtension());
                 extensions.add(new MAGenerator());
-                LOGGER.info("MAExtensions loaded!");
+                LOGGER.info("MAPlugin Loaded!");
             }
             else{
                 throw new RuntimeException("The IExtensionRegistry cannot cast to the Extensions.");
@@ -50,7 +50,7 @@ public class MAPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        return true;
+        return Services.PLATFORM.isDevelopmentEnvironment();
     }
 
     @Override

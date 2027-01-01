@@ -80,5 +80,21 @@ public final class MixinInfoUtils {
         return (IMixinInfo) mixinInfoC.newInstance(getMixinService(),mixinConfig,mixinClassSimpleName,getPluginHandle(mixinConfig),ignoredPlugin,getExtensions());
     }
 
+    public static int getPriority(IMixinInfo info){
+        return info.getPriority();
+    }
 
+    public static int setPriority(IMixinInfo info,int priority){
+        ReflectionUtils.setFieldValue(info,"priority",priority);
+        return info.getPriority();
+    }
+
+    public static int getConfigPriority(IMixinConfig config){
+        return config.getPriority();
+    }
+
+    public static int setConfigPriority(IMixinConfig info,int priority){
+        ReflectionUtils.setFieldValue(info,"priority",priority);
+        return info.getPriority();
+    }
 }

@@ -1,6 +1,7 @@
 package cn.ksmcbrigade.ma.events.test;
 
 import cn.ksmcbrigade.ma.events.extensions.ExtensionApplyEvent;
+import cn.ksmcbrigade.ma.utils.MixinInfoUtils;
 import com.google.common.eventbus.Subscribe;
 import org.apache.commons.io.output.WriterOutputStream;
 import org.slf4j.Logger;
@@ -30,10 +31,11 @@ public class ExtensionsEventTest {
                 event.hasMixinTargetInHierarchy(),
                 Arrays.toString(event.getAppliedMixins().toArray()),
                 Arrays.toString(event.getMixins().toArray()));
-        LOGGER.info("RemovedDisabled: {},ForcedExported: {},MadePublic: {},isMixin: {}, hasMixins: {}, isApplied: {},isExported: {},isExportForced: {}, hasMixinTargetInHierarchy: {}, AppliedMixins: {} AllMixinsAvailable: {}",
+        LOGGER.info("RemovedDisabled: {},ForcedExported: {},MadePublic: {},SetPriority: {},isMixin: {}, hasMixins: {}, isApplied: {},isExported: {},isExportForced: {}, hasMixinTargetInHierarchy: {}, AppliedMixins: {} AllMixinsAvailable: {}",
                 event.phase() == ExtensionApplyEvent.Phase.PRE_APPLY && event.removeMixinBinName("ShouldDisabledBootMixin"),
                 event.phase() == ExtensionApplyEvent.Phase.POST_APPLY && (event.getClassSimpleName().equals("Minecraft") || event.getClassSimpleName().equals("VirtualScreen")) && event.setForceExport(true),
                 event.phase() == ExtensionApplyEvent.Phase.PRE_APPLY && event.getClassSimpleName().equals("VirtualScreen") && event.makeAllPublicNonFinal(),
+                event.getClassSimpleName().equals("Minecraft") && MixinInfoUtils.setPriority(event.getMixinInfoSimpleName("MinecraftMixin"),1)==1,
                 event.isMixin(),
                 event.hasMixins(),
                 event.isApplied(),
@@ -51,6 +53,7 @@ public class ExtensionsEventTest {
         WriterOutputStream outputStream = new WriterOutputStream(sw);
         event.printMethodsOnly(outputStream);
         LOGGER.info("---print-methods-only {} ---",!sw.toString().isEmpty());
+
         LOGGER.info(" "); //debug break point
     }
 }

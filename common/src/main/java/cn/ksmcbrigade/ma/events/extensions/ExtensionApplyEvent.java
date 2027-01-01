@@ -95,6 +95,23 @@ public record ExtensionApplyEvent(Phase phase,ITargetClassContext context) {
         return getMixins().stream().filter(i->i.getName().equals(mixinClassSimpleName)).findAny().orElseThrow().getClassName();
     }
 
+    public List<IMixinInfo> getMixinInfosSimpleName(String mixinClassSimpleName){
+        return getMixins().stream().filter(i->i.getName().equals(mixinClassSimpleName)).toList();
+    }
+
+    public IMixinInfo getMixinInfoSimpleName(String mixinClassSimpleName){
+        return getMixins().stream().filter(i->i.getName().equals(mixinClassSimpleName)).findAny().orElseThrow();
+    }
+
+    public List<IMixinInfo> getMixinInfosFullName(String mixinClassName){
+        return getMixins().stream().filter(i->i.getClassName().equals(mixinClassName)).toList();
+    }
+
+    public IMixinInfo getMixinInfoFullName(String mixinClassName){
+        return getMixins().stream().filter(i->i.getClassName().equals(mixinClassName)).findAny().orElseThrow();
+    }
+
+
     public void print(OutputStream stream){
         Bytecode.textify(context.getClassNode(), stream);
     }
