@@ -27,7 +27,7 @@ public class MixinAccessClassTracker extends ModLauncherClassTracker{
         if(tracker!=null){
             if(service instanceof MixinServiceLaunchWrapper wrapper){
                 LOGGER.debug("what?");
-                LOGGER.error("Failed to install mixin access class tracker because of the mixin service is {}",wrapper);
+                LOGGER.error("Failed to install mixin access class tracker because the mixin service is {}",wrapper);
             }
             else if(service instanceof MixinServiceModLauncher mixinServiceModLauncher){
                 ReflectionUtils.setFieldValue(mixinServiceModLauncher,"classTracker",new MixinAccessClassTracker());

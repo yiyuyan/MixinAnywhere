@@ -21,6 +21,7 @@ import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * mixin access feat
@@ -30,6 +31,7 @@ public class MixinAccessEventSub {
 
     private static boolean firstLoad = true;
 
+    @SuppressWarnings("unchecked")
     @Subscribe
     public void onPreApply(ExtensionApplyEvent event) throws Exception {
         if (event.phase() != ExtensionApplyEvent.Phase.POST_APPLY) return;
@@ -45,8 +47,8 @@ public class MixinAccessEventSub {
         Object transformerObj = MixinEnvironment.getDefaultEnvironment().getActiveTransformer();
         if (transformerObj instanceof IMixinTransformer transformer) {
             Object mixinProcessor = ReflectionUtils.getFieldValue(transformer, "processor", Object.class);
-            ArrayList<Object> coprocessors = ReflectionUtils.getFieldValue(mixinProcessor, "coprocessors", ArrayList.class);
-            coprocessors.add(instance);
+            ArrayList<Object> coprocessors = ReflectionUtils.getFieldValue(Objects.requireNonNull(mixinProcessor), "coprocessors", ArrayList.class);
+            Objects.requireNonNull(coprocessors).add(instance);
             MAExtension.LOGGER.info("Installed the MixinCoprocessor for mixin access: {}", instance);
         } else {
             throw new RuntimeException("Mixin transformer is not an instance of IMixinTransformer.");
@@ -57,6 +59,7 @@ public class MixinAccessEventSub {
      * It will be copied into MACoprocessorImpl, and renamed to \"mixinProcess\"
      * 0=NONE, 1=TRANSFORMED, 2=PASSTHROUGH_NONE, 3=PASSTHROUGH_TRANSFORMED
      */
+    @SuppressWarnings("unused")
     private static int process(String className) {
         Object transformerObj = MixinEnvironment.getDefaultEnvironment().getActiveTransformer();
         if (transformerObj instanceof IMixinTransformer transformer) {

@@ -6,7 +6,8 @@
   "compatibilityLevel": "JAVA_18",
   "plugin": "cn.ksmcbrigade.ma.mixin.MAPlugin",
   "mixins": [
-    "test.ShouldDisabledBootMixin"
+    "test.ShouldDisabledBootMixin",
+    "test.MixinAccessTestMixin"
   ],
   "client": [
     "test.MinecraftMixin",

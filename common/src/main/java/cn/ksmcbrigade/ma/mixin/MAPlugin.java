@@ -1,5 +1,6 @@
 package cn.ksmcbrigade.ma.mixin;
 
+import cn.ksmcbrigade.ma.CommonClass;
 import cn.ksmcbrigade.ma.events.test.CleanSelfMixins;
 import cn.ksmcbrigade.ma.events.test.ExtensionsEventTest;
 import cn.ksmcbrigade.ma.events.test.GeneratorEventTest;
@@ -33,11 +34,11 @@ public class MAPlugin implements IMixinConfigPlugin {
             if(transformer.getExtensions() instanceof Extensions extensions){
                 MAExtension.EVENT_BUS.register(new MixinAccessEventSub());
 
-                if(Services.PLATFORM.isDevelopmentEnvironment()){
+                if(CommonClass.checkTest()){
                     MAExtension.EVENT_BUS.register(new ExtensionsEventTest());
                     MAGenerator.EVENT_BUS.register(new GeneratorEventTest());
                 }
-                else{
+                else if(!Services.PLATFORM.isDevelopmentEnvironment()){
                     MAExtension.EVENT_BUS.register(new CleanSelfMixins());
                 }
 
