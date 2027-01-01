@@ -3,6 +3,9 @@ package cn.ksmcbrigade.ma.platform;
 import cn.ksmcbrigade.ma.platform.services.IPlatformHelper;
 import net.fabricmc.loader.api.FabricLoader;
 
+/**
+ * The type Fabric platform helper.
+ */
 public class FabricPlatformHelper implements IPlatformHelper {
 
     @Override

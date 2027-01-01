@@ -1,9 +1,11 @@
 package cn.ksmcbrigade.ma.platform;
 
 import cn.ksmcbrigade.ma.platform.services.IPlatformHelper;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLLoader;
 
+/**
+ * The type Neo forge platform helper.
+ */
 public class NeoForgePlatformHelper implements IPlatformHelper {
 
     @Override
