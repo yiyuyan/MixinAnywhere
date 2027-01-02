@@ -21,4 +21,9 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
             return false;
         }
     }
+
+    @Override
+    public boolean isFabric() {
+        return false;
+    }
 }

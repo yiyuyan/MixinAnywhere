@@ -13,7 +13,7 @@ public final class CommonClass {
      */
     @SuppressWarnings("ReferenceToMixin")
     public static void init() {
-        Constants.LOG.info("Welcome to the {}!",Constants.MOD_NAME);
+        Constants.LOG.info("Welcome to the {}! - Platform: {}",Constants.MOD_NAME,Services.PLATFORM.getPlatformName());
 
         if(checkTest()){
             Constants.LOG.warn("Hey there is a mixin class: {}", MixinAccessTestMixin.class.getName());

@@ -1,6 +1,7 @@
 package cn.ksmcbrigade.ma.trackers;
 
 import cn.ksmcbrigade.ma.events.trackers.MixinAuditTrailEvent;
+import cn.ksmcbrigade.ma.platform.Services;
 import cn.ksmcbrigade.ma.utils.EventBusUtils;
 import cn.ksmcbrigade.ma.utils.MixinInfoUtils;
 import cn.ksmcbrigade.ma.utils.ReflectionUtils;
@@ -30,7 +31,7 @@ public class MATransformerAuditTrail extends ModLauncherAuditTrail {
             ReflectionUtils.setFieldValue(mixinServiceModLauncher, "auditTrail", new MATransformerAuditTrail());
             LOGGER.info("Installed {} for mixin service: {}", MATransformerAuditTrail.class.getSimpleName(), mixinServiceModLauncher);
         }
-        else{
+        else if(!Services.PLATFORM.isFabric()){
             LOGGER.warn("Trying install auditTrail directly.");
             try {
                 ReflectionUtils.setFieldValue(service, "auditTrail", new MATransformerAuditTrail());

@@ -21,4 +21,9 @@ public class FabricPlatformHelper implements IPlatformHelper {
             return false;
         }
     }
+
+    @Override
+    public boolean isFabric() {
+        return true;
+    }
 }

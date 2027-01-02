@@ -2,6 +2,7 @@ package cn.ksmcbrigade.ma.trackers;
 
 import cn.ksmcbrigade.ma.events.trackers.ClassTrackClassLoadEvent;
 import cn.ksmcbrigade.ma.events.trackers.ClassTrackInvalidClassEvent;
+import cn.ksmcbrigade.ma.platform.Services;
 import cn.ksmcbrigade.ma.utils.EventBusUtils;
 import cn.ksmcbrigade.ma.utils.MixinInfoUtils;
 import cn.ksmcbrigade.ma.utils.ReflectionUtils;
@@ -40,7 +41,7 @@ public class MixinAccessClassTracker extends ModLauncherClassTracker{
         } else if (service instanceof MixinServiceModLauncher mixinServiceModLauncher) {
             ReflectionUtils.setFieldValue(mixinServiceModLauncher, "classTracker", new MixinAccessClassTracker());
         }
-        else{
+        else if(!Services.PLATFORM.isFabric()){
             LOGGER.warn("Trying install classTracker directly.");
             try {
                 ReflectionUtils.setFieldValue(service, "classTracker", new MixinAccessClassTracker());

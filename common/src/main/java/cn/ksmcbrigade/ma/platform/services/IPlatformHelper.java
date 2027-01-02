@@ -1,5 +1,8 @@
 package cn.ksmcbrigade.ma.platform.services;
 
+/**
+ * The interface Platform helper.
+ */
 public interface IPlatformHelper {
 
     /**
@@ -15,6 +18,13 @@ public interface IPlatformHelper {
      * @return True if in a development environment, false otherwise.
      */
     boolean isDevelopmentEnvironment();
+
+    /**
+     * Is fabric mod loader boolean.
+     *
+     * @return the boolean
+     */
+    boolean isFabric();
 
     /**
      * Gets the name of the environment type as a string.
