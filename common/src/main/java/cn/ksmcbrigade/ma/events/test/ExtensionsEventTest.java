@@ -1,11 +1,11 @@
 package cn.ksmcbrigade.ma.events.test;
 
 import cn.ksmcbrigade.ma.events.extensions.ExtensionApplyEvent;
+import cn.ksmcbrigade.ma.utils.EventBusUtils;
 import cn.ksmcbrigade.ma.utils.MixinInfoUtils;
 import com.google.common.eventbus.Subscribe;
 import org.apache.commons.io.output.WriterOutputStream;
 import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.io.StringWriter;
 import java.util.Arrays;
@@ -15,7 +15,7 @@ import java.util.Arrays;
  */
 public class ExtensionsEventTest {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(ExtensionsEventTest.class);
+    private static final Logger LOGGER = EventBusUtils.createLogger();
 
     /**
      * To log and debug the ExtensionApplyEvent features.

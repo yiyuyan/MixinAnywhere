@@ -2,10 +2,10 @@ package cn.ksmcbrigade.ma.extensions;
 
 import cn.ksmcbrigade.ma.events.extensions.ExtensionApplyEvent;
 import cn.ksmcbrigade.ma.events.extensions.ExtensionExportEvent;
+import cn.ksmcbrigade.ma.utils.EventBusUtils;
 import com.google.common.eventbus.EventBus;
 import org.objectweb.asm.tree.ClassNode;
 import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.MixinEnvironment;
 import org.spongepowered.asm.mixin.transformer.ext.IExtension;
 import org.spongepowered.asm.mixin.transformer.ext.ITargetClassContext;
@@ -18,16 +18,12 @@ public class MAExtension implements IExtension {
     /**
      * The constant LOGGER.
      */
-    public static final Logger LOGGER = LoggerFactory.getLogger(MAExtension.class);
+    public static final Logger LOGGER = EventBusUtils.createLogger();
 
     /**
      * The constant EVENT_BUS.
      */
-    public static EventBus EVENT_BUS = new EventBus((exception, context) -> LOGGER.error("Failed in the MAExtension at subscriber: {} method: {} during invoking the event: {}."
-            ,context.getSubscriber()
-            ,context.getSubscriberMethod()
-            ,context.getEvent()
-            ,exception));
+    public static EventBus EVENT_BUS = EventBusUtils.create(LOGGER);
 
     @Override
     public boolean checkActive(MixinEnvironment environment) {

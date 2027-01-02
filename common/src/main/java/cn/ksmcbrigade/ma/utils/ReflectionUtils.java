@@ -1,7 +1,6 @@
 package cn.ksmcbrigade.ma.utils;
 
 import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Field;
 
@@ -16,10 +15,11 @@ public final class ReflectionUtils {
     /**
      * The constant LOGGER.
      */
-    public static final Logger LOGGER = LoggerFactory.getLogger(ReflectionUtils.class);
+    public static final Logger LOGGER = EventBusUtils.createLogger();
 
     /**
      * Get field value t through the reflection.
+     * Get with the instance.
      *
      * @param <T>       the type parameter
      * @param target    the target
@@ -40,6 +40,7 @@ public final class ReflectionUtils {
 
     /**
      * Get field value t through the reflection.
+     * Get without instances.
      *
      * @param <T>         the type parameter
      * @param targetClass the target class
@@ -59,6 +60,28 @@ public final class ReflectionUtils {
     }
 
     /**
+     * Get field value through the reflection.
+     * Get with custom instance and class.
+     *
+     * @param <T>         the type parameter
+     * @param targetClass the target class
+     * @param object      the object
+     * @param fieldName   the field name
+     * @param clazz       the clazz
+     * @return the t
+     */
+    public static <T> T getFieldValue(Class<?> targetClass,Object object, String fieldName, Class<T> clazz){
+        try {
+            Field field = targetClass.getDeclaredField(fieldName);
+            field.setAccessible(true);
+            return (T)field.get(object);
+        } catch (NoSuchFieldException | IllegalAccessException | ClassCastException e) {
+            LOGGER.error("getFieldValueWithClass error: {}", e.getMessage());
+            return null;
+        }
+    }
+
+    /**
      * Sets field value through the reflection.
      *
      * @param target    the target
@@ -72,6 +95,24 @@ public final class ReflectionUtils {
             field.set(target, value);
         } catch (NoSuchFieldException | IllegalAccessException | ClassCastException e) {
             LOGGER.error("setFieldValue error: {}", e.getMessage());
+        }
+    }
+
+    /**
+     * Sets field value with target class through the reflection.
+     *
+     * @param targetClass the target class
+     * @param target      the target
+     * @param fieldName   the field name
+     * @param value       the value
+     */
+    public static void setFieldValue(Class<?> targetClass,Object target, String fieldName, Object value) {
+        try {
+            Field field = targetClass.getDeclaredField(fieldName);
+            field.setAccessible(true);
+            field.set(target, value);
+        } catch (NoSuchFieldException | IllegalAccessException | ClassCastException e) {
+            LOGGER.error("setFieldValueWithTargetClass error: {}", e.getMessage());
         }
     }
 }

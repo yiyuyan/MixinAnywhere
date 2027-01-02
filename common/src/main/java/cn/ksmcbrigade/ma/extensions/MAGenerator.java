@@ -1,10 +1,10 @@
 package cn.ksmcbrigade.ma.extensions;
 
 import cn.ksmcbrigade.ma.events.generators.ClassGenerateEvent;
+import cn.ksmcbrigade.ma.utils.EventBusUtils;
 import com.google.common.eventbus.EventBus;
 import org.objectweb.asm.tree.ClassNode;
 import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.transformer.ext.IClassGenerator;
 
 /**
@@ -17,16 +17,12 @@ public class MAGenerator implements IClassGenerator {
     /**
      * The constant LOGGER.
      */
-    public static final Logger LOGGER = LoggerFactory.getLogger(MAGenerator.class);
+    public static final Logger LOGGER = EventBusUtils.createLogger();
 
     /**
      * The constant EVENT_BUS.
      */
-    public static EventBus EVENT_BUS = new EventBus((exception, context) -> LOGGER.error("Failed in the MAGenerator at subscriber: {} method: {} during invoking the event: {}."
-            ,context.getSubscriber()
-            ,context.getSubscriberMethod()
-            ,context.getEvent()
-            ,exception));
+    public static EventBus EVENT_BUS = EventBusUtils.create(LOGGER);
 
     @Override
     public String getName() {

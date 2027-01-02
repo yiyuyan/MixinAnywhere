@@ -7,10 +7,11 @@ import cn.ksmcbrigade.ma.events.test.GeneratorEventTest;
 import cn.ksmcbrigade.ma.extensions.MAExtension;
 import cn.ksmcbrigade.ma.extensions.MAGenerator;
 import cn.ksmcbrigade.ma.extensions.ext.MixinAccessEventSub;
-import cn.ksmcbrigade.ma.platform.Services;
+import cn.ksmcbrigade.ma.locks.MAReEntranceLock;
+import cn.ksmcbrigade.ma.trackers.MATransformerAuditTrail;
 import cn.ksmcbrigade.ma.trackers.MixinAccessClassTracker;
+import cn.ksmcbrigade.ma.utils.EventBusUtils;
 import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.MixinEnvironment;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -25,7 +26,7 @@ import java.util.Set;
  */
 public class MAPlugin implements IMixinConfigPlugin {
 
-    private final Logger LOGGER = LoggerFactory.getLogger(MAPlugin.class);
+    private final Logger LOGGER = EventBusUtils.createLogger();
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -37,6 +38,8 @@ public class MAPlugin implements IMixinConfigPlugin {
                 if(CommonClass.checkTest()){
                     MAExtension.EVENT_BUS.register(new ExtensionsEventTest());
                     MAGenerator.EVENT_BUS.register(new GeneratorEventTest());
+
+
                 }
                 else {
                     MAExtension.EVENT_BUS.register(new CleanSelfMixins());
@@ -46,6 +49,9 @@ public class MAPlugin implements IMixinConfigPlugin {
                 extensions.add(new MAGenerator());
 
                 MixinAccessClassTracker.install();
+                MATransformerAuditTrail.install();
+
+                MAReEntranceLock.install();
 
                 LOGGER.info("MAPlugin Loaded!");
             }
