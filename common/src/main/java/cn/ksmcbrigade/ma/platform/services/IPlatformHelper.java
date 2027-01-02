@@ -1,5 +1,8 @@
 package cn.ksmcbrigade.ma.platform.services;
 
+import org.spongepowered.asm.service.IClassTracker;
+import org.spongepowered.asm.service.IMixinAuditTrail;
+
 /**
  * The interface Platform helper.
  */
@@ -33,5 +36,13 @@ public interface IPlatformHelper {
      */
     default String getEnvironmentName() {
         return isDevelopmentEnvironment() ? "development" : "production";
+    }
+
+    default IClassTracker getClassTracker(IClassTracker tracker) {
+        return tracker;
+    }
+
+    default IMixinAuditTrail getAuditTrail(IMixinAuditTrail auditTrail) {
+        return auditTrail;
     }
 }

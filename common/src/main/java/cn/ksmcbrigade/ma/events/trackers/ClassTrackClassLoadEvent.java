@@ -1,6 +1,6 @@
 package cn.ksmcbrigade.ma.events.trackers;
 
-import cn.ksmcbrigade.ma.trackers.MixinAccessClassTracker;
+import org.spongepowered.asm.service.IClassTracker;
 
 /**
  * track weather the class loaded or not
@@ -8,12 +8,12 @@ import cn.ksmcbrigade.ma.trackers.MixinAccessClassTracker;
  */
 @SuppressWarnings("unused")
 public class ClassTrackClassLoadEvent {
-    private final MixinAccessClassTracker tracker;
+    private final IClassTracker tracker;
     private final String className;
 
     private boolean loaded;
 
-    public ClassTrackClassLoadEvent(MixinAccessClassTracker tracker, String className,boolean loaded) {
+    public ClassTrackClassLoadEvent(IClassTracker tracker, String className,boolean loaded) {
         this.tracker = tracker;
         this.className = className;
         this.loaded = loaded;
@@ -31,7 +31,7 @@ public class ClassTrackClassLoadEvent {
         return className;
     }
 
-    public MixinAccessClassTracker getTracker() {
+    public IClassTracker getTracker() {
         return tracker;
     }
 }

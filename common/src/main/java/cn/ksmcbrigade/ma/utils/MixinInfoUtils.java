@@ -73,7 +73,7 @@ public final class MixinInfoUtils {
      * @return the config
      */
     public static Config createMixinConfig(String configFileName){
-        return Config.create(configFileName);
+        return Config.create(configFileName,MixinEnvironment.getCurrentEnvironment());
     }
 
     /**
