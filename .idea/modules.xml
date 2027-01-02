@@ -3,10 +3,12 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/common/MixinAnywhere.common.main.iml" filepath="$PROJECT_DIR$/.idea/modules/common/MixinAnywhere.common.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/common/MixinAnywhere.common.test.iml" filepath="$PROJECT_DIR$/.idea/modules/common/MixinAnywhere.common.test.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/fabric/MixinAnywhere.fabric.main.iml" filepath="$PROJECT_DIR$/.idea/modules/fabric/MixinAnywhere.fabric.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/fabric/MixinAnywhere.fabric.test.iml" filepath="$PROJECT_DIR$/.idea/modules/fabric/MixinAnywhere.fabric.test.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/neoforge/MixinAnywhere.neoforge.main.iml" filepath="$PROJECT_DIR$/.idea/modules/neoforge/MixinAnywhere.neoforge.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/neoforge/MixinAnywhere.neoforge.test.iml" filepath="$PROJECT_DIR$/.idea/modules/neoforge/MixinAnywhere.neoforge.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/neoforge/cn.ksmcbrigade.MixinAnywhere.neoforge.test.iml" filepath="$PROJECT_DIR$/.idea/modules/neoforge/cn.ksmcbrigade.MixinAnywhere.neoforge.test.iml" />
     </modules>
   </component>
 </project>

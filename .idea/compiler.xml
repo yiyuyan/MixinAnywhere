@@ -13,10 +13,21 @@
     <bytecodeTargetLevel target="21" />
   </component>
   <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_STRING" value=" " />
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="MixinAnywhere" options="" />
+      <module name="MixinAnywhere.buildSrc" options="" />
+      <module name="MixinAnywhere.buildSrc.main" options="" />
+      <module name="MixinAnywhere.buildSrc.test" options="" />
+      <module name="MixinAnywhere.common" options="" />
+      <module name="MixinAnywhere.common.main" options="" />
+      <module name="MixinAnywhere.common.test" options="" />
       <module name="MixinAnywhere.fabric" options="-AoutRefMapFile=D:\EXPLib\MixinAnywhere\fabric\build\classes\java\main\mixin_anywhere.refmap.json -AdefaultObfuscationEnv=named:intermediary -Aquiet=true -AoutMapFileNamedIntermediary=D:\EXPLib\MixinAnywhere\fabric\build\loom-cache\mixin-map-loom.mappings.1_21.layered+hash.1010942874-v2.main.tiny -AinMapFileNamedIntermediary=D:\.gradle\caches\fabric-loom\1.21\loom.mappings.1_21.layered+hash.1010942874-v2\mappings.tiny" />
       <module name="MixinAnywhere.fabric.main" options="-AoutRefMapFile=D:\EXPLib\MixinAnywhere\fabric\build\classes\java\main\mixin_anywhere.refmap.json -AdefaultObfuscationEnv=named:intermediary -Aquiet=true -AoutMapFileNamedIntermediary=D:\EXPLib\MixinAnywhere\fabric\build\loom-cache\mixin-map-loom.mappings.1_21.layered+hash.1010942874-v2.main.tiny -AinMapFileNamedIntermediary=D:\.gradle\caches\fabric-loom\1.21\loom.mappings.1_21.layered+hash.1010942874-v2\mappings.tiny" />
       <module name="MixinAnywhere.fabric.test" options="-AoutRefMapFile=D:\EXPLib\MixinAnywhere\fabric\build\classes\java\test\test-mixin_anywhere.refmap.json -AdefaultObfuscationEnv=named:intermediary -Aquiet=true -AoutMapFileNamedIntermediary=D:\EXPLib\MixinAnywhere\fabric\build\loom-cache\mixin-map-loom.mappings.1_21.layered+hash.1010942874-v2.test.tiny -AinMapFileNamedIntermediary=D:\.gradle\caches\fabric-loom\1.21\loom.mappings.1_21.layered+hash.1010942874-v2\mappings.tiny" />
+      <module name="MixinAnywhere.neoforge" options="" />
+      <module name="MixinAnywhere.neoforge.main" options="" />
+      <module name="cn.ksmcbrigade.MixinAnywhere.neoforge.test" options="" />
     </option>
   </component>
 </project>

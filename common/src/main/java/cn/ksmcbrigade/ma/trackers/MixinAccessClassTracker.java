@@ -50,7 +50,7 @@ public class MixinAccessClassTracker extends ModLauncherClassTracker{
                 LOGGER.error("Failed to install the mixin access class tracker.This may case problems.",e);
             }
         }
-        LOGGER.info("Installed {} for mixin service: {}", MixinAccessClassTracker.class.getSimpleName(), service);
+        if(!Services.PLATFORM.isFabric()) LOGGER.info("Installed {} for mixin service: {}", MixinAccessClassTracker.class.getSimpleName(), service);
     }
 
     public Set<String> getInvalidClasses() {
