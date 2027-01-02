@@ -8,6 +8,7 @@ import cn.ksmcbrigade.ma.utils.MixinInfoUtils;
 import cn.ksmcbrigade.ma.utils.ReflectionUtils;
 import com.google.common.eventbus.EventBus;
 import org.slf4j.Logger;
+import org.spongepowered.asm.service.IClassTracker;
 import org.spongepowered.asm.service.IMixinService;
 import org.spongepowered.asm.service.modlauncher.MixinServiceModLauncher;
 import org.spongepowered.asm.service.modlauncher.ModLauncherClassTracker;
@@ -35,16 +36,17 @@ public class MixinAccessClassTracker extends ModLauncherClassTracker{
      */
     public static void install(){
         IMixinService service = MixinInfoUtils.getMixinService();
+        IClassTracker tracker = Services.PLATFORM.getClassTracker(new MixinAccessClassTracker());
         if (service instanceof MixinServiceLaunchWrapper wrapper) {
             LOGGER.debug("what?");
             LOGGER.error("Failed to install mixin access class tracker because the mixin service is {}", wrapper);
         } else if (service instanceof MixinServiceModLauncher mixinServiceModLauncher) {
-            ReflectionUtils.setFieldValue(mixinServiceModLauncher, "classTracker", new MixinAccessClassTracker());
+            ReflectionUtils.setFieldValue(mixinServiceModLauncher, "classTracker", tracker);
         }
         else if(!Services.PLATFORM.isFabric()){
             LOGGER.warn("Trying install classTracker directly.");
             try {
-                ReflectionUtils.setFieldValue(service, "classTracker", new MixinAccessClassTracker());
+                ReflectionUtils.setFieldValue(service, "classTracker", tracker);
                 return;
             } catch (Exception e) {
                 LOGGER.error("Failed to install the mixin access class tracker.This may case problems.",e);

@@ -7,6 +7,7 @@ import cn.ksmcbrigade.ma.utils.MixinInfoUtils;
 import cn.ksmcbrigade.ma.utils.ReflectionUtils;
 import com.google.common.eventbus.EventBus;
 import org.slf4j.Logger;
+import org.spongepowered.asm.service.IMixinAuditTrail;
 import org.spongepowered.asm.service.IMixinService;
 import org.spongepowered.asm.service.modlauncher.MixinServiceModLauncher;
 import org.spongepowered.asm.service.modlauncher.ModLauncherAuditTrail;
@@ -27,14 +28,15 @@ public class MATransformerAuditTrail extends ModLauncherAuditTrail {
      */
     public static void install() {
         IMixinService service = MixinInfoUtils.getMixinService();
+        IMixinAuditTrail auditTrail = Services.PLATFORM.getAuditTrail(new MATransformerAuditTrail());
         if (service instanceof MixinServiceModLauncher mixinServiceModLauncher) {
-            ReflectionUtils.setFieldValue(mixinServiceModLauncher, "auditTrail", new MATransformerAuditTrail());
+            ReflectionUtils.setFieldValue(mixinServiceModLauncher, "auditTrail", auditTrail);
             LOGGER.info("Installed {} for mixin service: {}", MATransformerAuditTrail.class.getSimpleName(), mixinServiceModLauncher);
         }
         else if(!Services.PLATFORM.isFabric()){
             LOGGER.warn("Trying install auditTrail directly.");
             try {
-                ReflectionUtils.setFieldValue(service, "auditTrail", new MATransformerAuditTrail());
+                ReflectionUtils.setFieldValue(service, "auditTrail", auditTrail);
                 LOGGER.info("Installed the {} for mixin service: {}", MATransformerAuditTrail.class.getSimpleName(), service);
             } catch (Exception e) {
                 LOGGER.warn("Failed to install the audit trail tracker.This may case problems.",e);
