@@ -95,6 +95,7 @@ public final class ReflectionUtils {
             field.set(target, value);
         } catch (NoSuchFieldException | IllegalAccessException | ClassCastException e) {
             LOGGER.error("setFieldValue error: {}", e.getMessage());
+            throw new RuntimeException(e);
         }
     }
 

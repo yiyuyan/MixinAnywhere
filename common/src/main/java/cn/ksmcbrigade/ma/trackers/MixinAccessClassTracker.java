@@ -39,8 +39,17 @@ public class MixinAccessClassTracker extends ModLauncherClassTracker{
             LOGGER.error("Failed to install mixin access class tracker because the mixin service is {}", wrapper);
         } else if (service instanceof MixinServiceModLauncher mixinServiceModLauncher) {
             ReflectionUtils.setFieldValue(mixinServiceModLauncher, "classTracker", new MixinAccessClassTracker());
-            LOGGER.info("Installed {} for mixin service: {}", MixinAccessClassTracker.class.getSimpleName(), mixinServiceModLauncher);
         }
+        else{
+            LOGGER.warn("Trying install classTracker directly.");
+            try {
+                ReflectionUtils.setFieldValue(service, "classTracker", new MixinAccessClassTracker());
+                return;
+            } catch (Exception e) {
+                LOGGER.error("Failed to install the mixin access class tracker.This may case problems.",e);
+            }
+        }
+        LOGGER.info("Installed {} for mixin service: {}", MixinAccessClassTracker.class.getSimpleName(), service);
     }
 
     public Set<String> getInvalidClasses() {

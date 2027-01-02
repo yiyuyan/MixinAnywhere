@@ -30,6 +30,15 @@ public class MATransformerAuditTrail extends ModLauncherAuditTrail {
             ReflectionUtils.setFieldValue(mixinServiceModLauncher, "auditTrail", new MATransformerAuditTrail());
             LOGGER.info("Installed {} for mixin service: {}", MATransformerAuditTrail.class.getSimpleName(), mixinServiceModLauncher);
         }
+        else{
+            LOGGER.warn("Trying install auditTrail directly.");
+            try {
+                ReflectionUtils.setFieldValue(service, "auditTrail", new MATransformerAuditTrail());
+                return;
+            } catch (Exception e) {
+                LOGGER.warn("Failed to install the audit trail tracker.This may case problems.",e);
+            }
+        }
     }
 
     @Override
