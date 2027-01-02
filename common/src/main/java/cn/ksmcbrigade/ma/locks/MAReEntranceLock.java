@@ -77,7 +77,7 @@ public class MAReEntranceLock extends ReEntranceLock {
     }
 
     public int setMaxDepth(int maxDepth) {
-        ReflectionUtils.setFieldValue(ReEntranceLock.class,"maxDepth",maxDepth);
+        ReflectionUtils.setFieldValue(ReEntranceLock.class,this,"maxDepth",maxDepth);
         return getMaxDepth();
     }
 
@@ -122,7 +122,7 @@ public class MAReEntranceLock extends ReEntranceLock {
 
     @Override
     public boolean checkAndSet() {
-        LockCheckEvent event = new LockCheckEvent(super.checkAndSet(), LockCheckEvent.Status.CHECK);
+        LockCheckEvent event = new LockCheckEvent(super.checkAndSet(), LockCheckEvent.Status.CHECK_AND_SET);
         EVENT_BUS.post(event);
         return event.getValue();
     }

@@ -5,7 +5,7 @@ This mod added more events around the Mixins and provided the ability to directl
 ### Main Events:
 #### tips: Select only one or two from each part
 - ExtensionApplyEvent (ExtensionPart)
-- ClassGenerateEvent (ClassGeneratorPart)
+- ClassGenerateEvent (ClassGeneratorPart,unusable for NeoForge)
 - LockEvent (ReEntranceLockPart)
 - LockDepthEvent (ReEntranceLockPart)
 - ClassTrackInvalidClassEvent (IClassTrackerPart)
@@ -14,9 +14,9 @@ This mod added more events around the Mixins and provided the ability to directl
 ### Main Features:
 - Runtime modify and remove mixins (from the ExtensionApplyEvent)
 - Runtime force export or print classes. (from the ExtensionApplyEvent)
-- Runtime set the priority of the mixins. (from the ExtensionApplyEvent)
 - MixinAccess (based on the MixinCoprocessor mostly)
-- ReloadableMixinClasses (When ma.reloadableMixinClasses.enable=true,based on the LockEvent LockDepthEvent)
+- ReloadableMixinClasses (When the system property `ma.reloadableMixinClasses.enable=true`,based on the LockEvent LockDepthEvent)
+- and so on...
 
 
 ## Version Support Status:
