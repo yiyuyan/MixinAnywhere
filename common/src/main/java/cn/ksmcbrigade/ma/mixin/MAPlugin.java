@@ -4,6 +4,8 @@ import cn.ksmcbrigade.ma.CommonClass;
 import cn.ksmcbrigade.ma.events.test.CleanSelfMixins;
 import cn.ksmcbrigade.ma.events.test.ExtensionsEventTest;
 import cn.ksmcbrigade.ma.events.test.GeneratorEventTest;
+import cn.ksmcbrigade.ma.events.test.trackers.AuditTrailEventTest;
+import cn.ksmcbrigade.ma.events.test.trackers.ClassTrackEventTest;
 import cn.ksmcbrigade.ma.extensions.MAExtension;
 import cn.ksmcbrigade.ma.extensions.MAGenerator;
 import cn.ksmcbrigade.ma.extensions.ext.MixinAccessEventSub;
@@ -39,7 +41,8 @@ public class MAPlugin implements IMixinConfigPlugin {
                     MAExtension.EVENT_BUS.register(new ExtensionsEventTest());
                     MAGenerator.EVENT_BUS.register(new GeneratorEventTest());
 
-
+                    MixinAccessClassTracker.EVENT_BUS.register(new ClassTrackEventTest());
+                    MATransformerAuditTrail.EVENT_BUS.register(new AuditTrailEventTest());
                 }
                 else {
                     MAExtension.EVENT_BUS.register(new CleanSelfMixins());

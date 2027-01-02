@@ -39,7 +39,7 @@ public class MAReEntranceLock extends ReEntranceLock {
     }
 
     /**
-     * Disable reloadable mixin classes.
+     * Disable reloadable mixin classes event.
      */
     public static void disableReloadableMixinClasses(){
         try {
